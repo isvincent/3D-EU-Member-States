@@ -1,0 +1,15 @@
+import { boot } from './core/boot.js';
+import { stations, quiz } from './content.js';
+import { map } from './scenes/map.js';
+import { salon, rome } from './scenes/rooms.js';
+import { steel, mint } from './scenes/industry.js';
+import { border, wall, port } from './scenes/outdoor.js';
+import { hemi } from './scenes/hemi.js';
+const star = Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6, x = 13 + Math.sin(a) * 8.6, y = 13 - Math.cos(a) * 8.6; return `<path fill="#f7c821" d="${Array.from({ length: 10 }, (_, k) => { const b = k * Math.PI / 5, r = k % 2 ? .75 : 1.9; return (k ? 'L' : 'M') + (x + Math.sin(b) * r).toFixed(2) + ',' + (y - Math.cos(b) * r).toFixed(2); }).join('')}Z"/>`; }).join('');
+const site = {
+  key: 'eu3d_', title: '歐盟成員國的演變史', mark: `<svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="3" fill="#1f46a8"/>${star}</svg>`,
+  introTitle: '歐盟成員國的演變史', introText: '1950 年，歐洲沒有任何共同體。七十多年後，二十七個國家共用法律、議會與邊界。走進九個立體場景，看石臺一塊一塊升起，也看見有一塊沉了回去。', introNote: '十七站，全程語音約三十五分鐘。資料截至 2026 年 12 月 27 日。', introZone: 'map', introCam: [[2, 21, 31], [0, 0, 1]],
+  quiz, about: `<p>這個網站以可互動的 3D 場景，介紹歐洲聯盟從 1950 年舒曼宣言到 2026 年的成員變化，以及各次擴大的原因與影響。</p><p>人物造型、對話、煉鋼廠指針、邊境等候時間與議會示範表決是教學示意；日期、人口、席次、公投結果與經濟數據來自下列資料。候選國進度變化很快，內容截至 2026 年 12 月 27 日。</p><p>地圖以 Natural Earth 資料繪製，國界呈現不代表任何立場。克里米亞依聯合國大會決議標示為烏克蘭領土；賽普勒斯依歐盟法律地位顯示為一島。</p>`,
+  sources: [['歐盟官網：歐盟與會員國概況', 'https://european-union.europa.eu/principles-countries-history/facts-and-figures-european-union_en'], ['Eurostat 資料庫（人口、GDP、內部貿易）', 'https://ec.europa.eu/eurostat/data/database'], ['CVCE：舒曼記者會', 'https://www.cvce.eu/en/unit-content/-/unit/5cc6b004-33b7-4e44-b6db-f5f9e6c01023/141a459f-ccc8-4472-8055-4222724eb1b6'], ['歐洲議會歷史檔案館：巴黎條約', 'https://historicalarchives.europarl.europa.eu/home/cultural-heritage-collections/news/treaty-of-paris.html'], ['歐盟理事會：擴大政策', 'https://www.consilium.europa.eu/en/topics/eu-enlargement/'], ['歐盟理事會：阿爾巴尼亞第十二次入會會議', 'https://www.consilium.europa.eu/en/meetings/international-ministerial-meetings/2026/12/18/albania/'], ['European Western Balkans：烏克蘭與摩爾多瓦全部集群開啟', 'https://europeanwesternbalkans.com/2026/12/18/eu-opens-negotiations-with-ukraine-and-moldova-on-the-final-accession-clusters/'], ['New Union Post：2026 年擴大結論', 'https://newunionpost.eu/2026/12/16/eu-enlargement-conclusions-2026-council/'], ['PBS：冰島公投否決重啟談判', 'https://www.pbs.org/newshour/world/icelandic-voters-reject-a-proposal-to-restart-negotiations-to-join-the-european-union'], ['英國政府：2026 年英歐高峰會檢疫協定說明', 'https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-explainer-sps-html'], ['維基百科：歐盟會員國', 'https://en.wikipedia.org/wiki/Member_state_of_the_European_Union'], ['維基百科：申根協定', 'https://en.wikipedia.org/wiki/Schengen_Agreement'], ['維基百科：2004 年歐盟擴大', 'https://en.wikipedia.org/wiki/2004_enlargement_of_the_European_Union'], ['維基百科：哥本哈根標準', 'https://en.wikipedia.org/wiki/Copenhagen_criteria'], ['Natural Earth 地圖資料', 'https://www.naturalearthdata.com/']],
+};
+boot({ site, stations, hook: '__eu', zones: { map, salon, rome, steel, mint, border, wall, port, hemi } });

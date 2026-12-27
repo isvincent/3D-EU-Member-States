@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>歐盟成員國的演變史｜3D 互動導覽</title>
+<meta name="description" content="用九個可互動的 3D 場景，從 1950 年舒曼宣言走到 2026 年，看歐盟如何從六國變成二十七國。含臺灣語音導覽、真實數據儀表板與測驗。">
+<meta name="theme-color" content="#13235a">
+<meta property="og:title" content="歐盟成員國的演變史｜3D 互動導覽">
+<meta property="og:description" content="從六國到二十七國，一座會升起的歐洲地圖。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icons/cover.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<canvas id="gl" aria-label="3D 場景，可拖曳旋轉與縮放"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<main id="app"></main>
+<div id="load">場景載入中</div>
+<div id="nogl" hidden>這個瀏覽器無法顯示 3D 畫面。請開啟硬體加速，或改用最新版 Chrome、Edge、Safari 或 Firefox。</div>
+<noscript><div id="load">這個網站需要啟用 JavaScript 才能顯示 3D 導覽。</div></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
